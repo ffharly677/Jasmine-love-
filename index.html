@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إلى جاسمن ❤️</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            color: #4a1525;
+            overflow-x: hidden;
+            position: relative;
+            background: #120914;
+        }
+
+        /* الخلفية بالصورة وحركة زووم خفيفة */
+        .bg-layer {
+            position: fixed;
+            inset: 0;
+            background: linear-gradient(rgba(15, 8, 22, 0.58), rgba(25, 8, 28, 0.68)), url('bg.jpg.jpg') center/cover no-repeat;
+            z-index: -3;
+            animation: slowBgZoom 18s ease-in-out infinite alternate;
+        }
+
+        @keyframes slowBgZoom {
+            0% { transform: scale(1); }
+            100% { transform: scale(1.07); }
+        }
+
+        /* طبقة حركة 🏡❣️ في الخلفية */
+        .floating-layer {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: -2;
+            overflow: hidden;
+        }
+
+        .float-item {
+            position: absolute;
+            bottom: -60px;
+            font-size: 1.6rem;
+            opacity: 0.75;
+            filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.35));
+            animation: floatUp linear infinite;
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(0) translateX(0) rotate(0deg) scale(0.9);
+                opacity: 0;
+            }
+            15% {
+                opacity: 0.85;
+            }
+            50% {
+                transform: translateY(-52vh) translateX(18px) rotate(8deg) scale(1.05);
+            }
+            85% {
+                opacity: 0.8;
+            }
+            100% {
+                transform: translateY(-110vh) translateX(-16px) rotate(-8deg) scale(0.95);
+                opacity: 0;
+            }
+        }
+
+        /* طبقة القلوب والأكشن التفاعلي */
+        .burst-layer {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 20;
+            overflow: hidden;
+        }
+
+        .burst-heart {
+            position: absolute;
+            font-size: 1.5rem;
+            animation: heartPop 1.2s ease-out forwards;
+        }
+
+        @keyframes heartPop {
+            0% {
+                transform: translate(-50%, -50%) scale(0.4);
+                opacity: 1;
+            }
+            100% {
+                transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(1.45) rotate(var(--rot));
+                opacity: 0;
+            }
+        }
+
+        /* شاشة الباسورد */
+        .lock-screen {
+            background: rgba(255, 248, 251, 0.92);
+            backdrop-filter: blur(12px);
+            max-width: 420px;
+            width: 100%;
+            border-radius: 26px;
+            padding: 34px 26px;
+            box-shadow: 0 20px 45px rgba(0, 0, 0, 0.45);
+            text-align: center;
+            border: 1px solid rgba(255, 143, 171, 0.55);
+            animation: cardEnter 0.5s ease;
+        }
+
+        .lock-icon {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            animation: heartbeat 1.7s infinite;
+        }
+
+        .lock-screen h2 {
+            color: #c9184a;
+            font-size: 1.5rem;
+            margin-bottom: 8px;
+        }
+
+        .lock-screen p {
+            font-size: 0.98rem;
+            color: #592536;
+            margin-bottom: 20px;
+        }
+
+        .pass-input {
+            width: 100%;
+            padding: 13px 16px;
+            border-radius: 14px;
+            border: 2px solid #ff8fab;
+            background: #fff;
+            font-family: 'Cairo', sans-serif;
+            font-size: 1.1rem;
+            text-align: center;
+            color: #4a1525;
+            outline: none;
+            margin-bottom: 14px;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .pass-input:focus {
+            border-color: #c9184a;
+            box-shadow: 0 0 0 4px rgba(201, 24, 74, 0.15);
+        }
+
+        .unlock-btn {
+            width: 100%;
+            background: linear-gradient(45deg, #ff4d6d, #c9184a);
+            color: #fff;
+            border: none;
+            padding: 13px 22px;
+            border-radius: 50px;
+            font-family: 'Cairo', sans-serif;
+            font-size: 1.05rem;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 8px 22px rgba(201, 24, 74, 0.35);
+            transition: transform 0.2s ease;
+        }
+
+        .unlock-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .error-msg {
+            color: #b5173b;
+            font-size: 0.92rem;
+            font-weight: 700;
+            margin-top: 10px;
+            min-height: 22px;
+        }
+
+        .shake {
+            animation: shakeAnim 0.35s ease;
+        }
+
+        @keyframes shakeAnim {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-8px); }
+            75% { transform: translateX(8px); }
+        }
+
+        /* بانر أكشن الحب بعد فتح القفل */
+        .love-action-banner {
+            display: none;
+            background: linear-gradient(135deg, rgba(255, 77, 109, 0.94), rgba(201, 24, 74, 0.94));
+            color: #fff;
+            padding: 12px 18px;
+            border-radius: 18px;
+            margin-bottom: 18px;
+            font-weight: 700;
+            font-size: 1rem;
+            box-shadow: 0 10px 25px rgba(201, 24, 74, 0.35);
+            animation: popIn 0.45s ease;
+        }
+
+        /* الكارت الرئيسي للرسالة */
+        .card {
+            display: none;
+            background: rgba(255, 250, 252, 0.91);
+            backdrop-filter: blur(10px);
+            max-width: 560px;
+            width: 100%;
+            border-radius: 26px;
+            padding: 34px 26px;
+            box-shadow: 0 20px 45px rgba(0, 0, 0, 0.42);
+            text-align: center;
+            border: 1px solid rgba(255, 179, 193, 0.55);
+            animation: cardEnter 0.55s ease;
+        }
+
+        @keyframes cardEnter {
+            from { opacity: 0; transform: translateY(18px) scale(0.97); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        .date-badge {
+            display: inline-block;
+            background: #ff4d6d;
+            color: white;
+            padding: 6px 18px;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 700;
+            margin-bottom: 16px;
+            letter-spacing: 1px;
+        }
+
+        h1 {
+            color: #c9184a;
+            font-size: 1.7rem;
+            margin-bottom: 14px;
+        }
+
+        .actions-row {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 22px;
+        }
+
+        .music-btn, .love-btn {
+            background: #ffe5ec;
+            color: #c9184a;
+            border: 1.5px solid #ff758f;
+            padding: 9px 18px;
+            font-size: 0.92rem;
+            font-family: 'Cairo', sans-serif;
+            font-weight: 700;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .music-btn:hover, .love-btn:hover {
+            background
